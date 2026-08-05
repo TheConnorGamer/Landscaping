@@ -1,0 +1,191 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-forest: #1a3a2a;
+    --color-moss: #4a7c59;
+    --color-stone: #6b6b6b;
+    --color-cream: #f5f0e8;
+    --color-leaf: #8fb996;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis.lenis-smooth iframe {
+    pointer-events: none;
+  }
+
+  body {
+    font-family: 'Nunito Sans', system-ui, sans-serif;
+    background-color: #f5f0e8;
+    color: #1a3a2a;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #8fb996;
+    color: #1a3a2a;
+  }
+}
+
+@layer components {
+  .section-divider-curve {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+  }
+
+  .section-divider-curve svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 80px;
+  }
+
+  .organic-blob {
+    border-radius: 40% 60% 60% 40% / 40% 40% 60% 60%;
+  }
+
+  .organic-blob-alt {
+    border-radius: 60% 40% 40% 60% / 60% 60% 40% 40%;
+  }
+
+  .text-gradient-nature {
+    background: linear-gradient(135deg, #1a3a2a 0%, #4a7c59 50%, #8fb996 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .diagonal-clip {
+    clip-path: polygon(0 0, 100% 5%, 100% 100%, 0 95%);
+  }
+
+  .diagonal-clip-reverse {
+    clip-path: polygon(0 5%, 100% 0, 100% 95%, 0 100%);
+  }
+
+  .card-hover {
+    transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), box-shadow 0.4s ease;
+  }
+
+  .card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(26, 58, 42, 0.25);
+  }
+
+  .leaf-accent {
+    position: relative;
+  }
+
+  .leaf-accent::before {
+    content: '';
+    position: absolute;
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(ellipse at center, #8fb996 0%, transparent 70%);
+    border-radius: 50%;
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  .before-after-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 4px;
+    height: 40px;
+    background: #f5f0e8;
+    cursor: pointer;
+    border-radius: 2px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .before-after-slider::-moz-range-thumb {
+    width: 4px;
+    height: 40px;
+    background: #f5f0e8;
+    cursor: pointer;
+    border-radius: 2px;
+    border: none;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  }
+
+  .input-range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 22px;
+    height: 22px;
+    background: #1a3a2a;
+    cursor: pointer;
+    border-radius: 50%;
+    border: 3px solid #8fb996;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .input-range::-webkit-slider-runnable-track {
+    height: 8px;
+    background: #e8dfd2;
+    border-radius: 4px;
+  }
+
+  .accordion-content {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows 0.4s ease;
+  }
+
+  .accordion-content.open {
+    grid-template-rows: 1fr;
+  }
+
+  .accordion-content > div {
+    overflow: hidden;
+  }
+}
+
+@layer utilities {
+  .text-shadow-nature {
+    text-shadow: 2px 2px 4px rgba(26, 58, 42, 0.2);
+  }
+
+  .bg-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+  }
+
+  .bg-leaf-pattern {
+    background-image: radial-gradient(circle at 20% 50%, rgba(143, 185, 150, 0.15) 0%, transparent 50%),
+                      radial-gradient(circle at 80% 20%, rgba(74, 124, 89, 0.1) 0%, transparent 50%),
+                      radial-gradient(circle at 50% 80%, rgba(143, 185, 150, 0.12) 0%, transparent 50%);
+  }
+}
